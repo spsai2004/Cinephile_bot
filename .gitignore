@@ -424,3 +424,37 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Cinephile Bot local development artifacts
+.env*
+!.env.example
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+coverage/
+.vite/
+.cache/
+.turbo/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# Runtime and debug output
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.pid
+*.seed
+
+# Python local environments and bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
