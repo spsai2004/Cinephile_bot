@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: #070A12;
+  }
+
+  body {
+    background-color: #070A12;
+    color: #F1F5F9;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: rgba(139, 92, 246, 0.35);
+  }
+
+  button,
+  input,
+  select {
+    outline: none;
+  }
+
+  input,
+  select {
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+
+  input:focus,
+  select:focus {
+    border-color: rgba(139, 92, 246, 0.75) !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.10);
+  }
+}
+
+.cinema-card {
+  @apply bg-[#101625]/95 border border-slate-700/70 rounded-2xl shadow-xl shadow-black/20 backdrop-blur-sm transition-all duration-200;
+}
+
+.cinema-card-hover:hover {
+  @apply border-violet-500/35 shadow-2xl shadow-violet-950/15 -translate-y-0.5;
+}
+
+.app-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.app-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-scrollbar::-webkit-scrollbar-thumb {
+  background: #263248;
+  border-radius: 999px;
+}
+
+.surface-inset {
+  @apply bg-[#080D18] border border-slate-800/80 rounded-xl;
+}
+
+.primary-button {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-violet-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-950/30 transition-all duration-200 hover:from-violet-500 hover:to-violet-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.secondary-button {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-800/70 px-3.5 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-700/80;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #111827 25%, #1e293b 50%, #111827 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s infinite;
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+
+  .auth-aurora {
+    background:
+      radial-gradient(circle at 72% 22%, rgba(139, 92, 246, 0.28), transparent 18rem),
+      radial-gradient(circle at 35% 74%, rgba(34, 211, 238, 0.10), transparent 20rem),
+      linear-gradient(145deg, #15102b 0%, #0b1223 48%, #070a12 100%);
+  }
+
+  .auth-overlay {
+    background: linear-gradient(145deg, rgba(7, 10, 18, 0.15), rgba(7, 10, 18, 0.92) 72%);
+  }
+
+  .auth-aurora::before,
+  .auth-aurora::after {
+    content: '';
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(1px);
+  }
+
+  .auth-aurora::before {
+    width: 22rem;
+    height: 22rem;
+    right: -8rem;
+    top: 8%;
+    border: 1px solid rgba(167, 139, 250, 0.14);
+    box-shadow:
+      0 0 0 4rem rgba(124, 58, 237, 0.025),
+      0 0 0 8rem rgba(124, 58, 237, 0.018);
+  }
+
+  .auth-aurora::after {
+    width: 10rem;
+    height: 10rem;
+    left: 12%;
+    bottom: 8%;
+    background: rgba(6, 182, 212, 0.06);
+    border: 1px solid rgba(34, 211, 238, 0.12);
+    box-shadow: 0 0 5rem rgba(34, 211, 238, 0.12);
+  }
+
+  .auth-input {
+    width: 100%;
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid rgba(71, 85, 105, 0.78);
+    background: rgba(9, 14, 26, 0.92);
+    padding-left: 14px;
+    padding-right: 14px;
+    font-size: 14px;
+    color: #f8fafc;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  }
+
+  .auth-input::placeholder {
+    color: #64748b;
+  }
+
+  .auth-input:focus {
+    border-color: rgba(139, 92, 246, 0.72) !important;
+    background: rgba(10, 16, 30, 1);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.10);
+  }
+}
